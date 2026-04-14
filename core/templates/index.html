@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rolioo</title>
+</head>
+<body>
+    <h1>Rolioo 🎲</h1>
+
+    <button onclick="roll()">Roll Sandwich</button>
+    <button onclick="rollDrink()">Roll Drink</button>
+
+    <div id="result"></div>
+
+    <script>
+    async function roll() {
+        const res = await fetch('/roll/sandwich/');
+        const data = await res.json();
+
+        document.getElementById("result").innerHTML =
+            Object.entries(data)
+            .map(([k,v]) => `<p><b>${k}</b>: ${v}</p>`)
+            .join("");
+    }
+
+    async function rollDrink() {
+        const res = await fetch('/roll/alcoholic/');
+        const data = await res.json();
+
+        document.getElementById("result").innerHTML =
+            Object.entries(data)
+            .map(([k,v]) => `<p><b>${k}</b>: ${v}</p>`)
+            .join("");
+    }
+    </script>
+</body>
+</html>
